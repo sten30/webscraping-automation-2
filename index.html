@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Extracción de Datos Web - Servicios de Parsing Profesional</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #2563eb;
+            --secondary-color: #1e40af;
+            --accent-color: #3b82f6;
+            --text-dark: #1f2937;
+            --text-light: #6b7280;
+            --bg-light: #f8fafc;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+        }
+
+        .hero-section {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: white;
+            padding: 100px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M 10 0 L 0 0 0 10" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="1"/></pattern></defs><rect width="100" height="100" fill="url(%23grid)"/></svg>');
+            opacity: 0.3;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+
+        .hero-subtitle {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+            font-weight: 300;
+        }
+
+        .cta-button {
+            background: #fff;
+            color: var(--primary-color);
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+            color: var(--primary-color);
+        }
+
+        .hero-visual {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 30px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .data-table-mockup {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            color: var(--text-dark);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .section-padding {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 3rem;
+            color: var(--text-dark);
+        }
+
+        .advantage-card {
+            background: white;
+            padding: 40px 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            border: 1px solid #e5e7eb;
+            height: 100%;
+        }
+
+        .advantage-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+        }
+
+        .advantage-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            color: white;
+            font-size: 1.8rem;
+        }
+
+        .client-card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 30px rgba(0, 0, 0, 0.08);
+            margin-bottom: 30px;
+            border-left: 4px solid var(--primary-color);
+        }
+
+        .pricing-section {
+            background: var(--bg-light);
+        }
+
+        .form-section {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+        }
+
+        .form-container {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 40px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .form-control {
+            border: none;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 20px;
+            background: rgba(255, 255, 255, 0.9);
+        }
+
+        .faq-item {
+            background: white;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .footer {
+            background: var(--text-dark);
+            color: white;
+            padding: 50px 0 30px;
+        }
+
+        .infographic {
+            background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
+            border-radius: 20px;
+            padding: 40px;
+            margin: 30px 0;
+        }
+
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.1rem;
+            }
+            
+            .section-padding {
+                padding: 60px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6 hero-content">
+                    <h1 class="hero-title">Recopilamos datos de cualquier sitio web en Excel, CSV y JSON</h1>
+                    <p class="hero-subtitle">Automatice las tareas rutinarias: solicite un parser personalizado para sitios web o aplicaciones</p>
+                    <button class="cta-button btn">
+                        <i class="fas fa-chart-line me-2"></i>
+                        Solicitar presupuesto
+                    </button>
+                </div>
+                <div class="col-lg-6">
+                    <div class="hero-visual">
+                        <div class="data-table-mockup">
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <h6 class="mb-0"><i class="fas fa-table me-2"></i>Datos extraídos</h6>
+                                <small class="text-muted">Actualizado en tiempo real</small>
+                            </div>
+                            <div class="table-responsive">
+                                <table class="table table-sm">
+                                    <thead class="table-light">
+                                        <tr>
+                                            <th>Producto</th>
+                                            <th>Precio</th>
+                                            <th>Stock</th>
+                                            <th>Competidor</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>iPhone 15 Pro</td>
+                                            <td>€1,199</td>
+                                            <td>Disponible</td>
+                                            <td>TechStore</td>
+                                        </tr>
+                                        <tr>
+                                            <td>Samsung Galaxy S24</td>
+                                            <td>€899</td>
+                                            <td>3 unidades</td>
+                                            <td>MobileHub</td>
+                                        </tr>
+                                        <tr>
+                                            <td>MacBook Air M3</td>
+                                            <td>€1,299</td>
+                                            <td>Agotado</td>
+                                            <td>ComputerWorld</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <small class="text-muted">
+                                <i class="fas fa-download me-1"></i>
+                                Exportar a Excel, CSV, Google Sheets
+                            </small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Advantages Section -->
+    <section class="section-padding">
+        <div class="container">
+            <h2 class="section-title">¿Por qué elegirnos?</h2>
+            <div class="row g-4">
+                <div class="col-lg-3 col-md-6">
+                    <div class="advantage-card text-center">
+                        <div class="advantage-icon">
+                            <i class="fas fa-user-cog"></i>
+                        </div>
+                        <h4 class="mb-3">Enfoque individual</h4>
+                        <p class="text-muted">Cada proyecto se desarrolla según sus necesidades específicas y requerimientos únicos del negocio.</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="advantage-card text-center">
+                        <div class="advantage-icon">
+                            <i class="fas fa-award"></i>
+                        </div>
+                        <h4 class="mb-3">8 años de experiencia</h4>
+                        <p class="text-muted">Amplia experiencia en extracción de datos de sitios web complejos y aplicaciones modernas.</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="advantage-card text-center">
+                        <div class="advantage-icon">
+                            <i class="fas fa-rocket"></i>
+                        </div>
+                        <h4 class="mb-3">Implementación rápida</h4>
+                        <p class="text-muted">Desarrollo e implementación desde 1 día para proyectos simples, entrega rápida garantizada.</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="advantage-card text-center">
+                        <div class="advantage-icon">
+                            <i class="fas fa-file-export"></i>
+                        </div>
+                        <h4 class="mb-3">Exportación directa</h4>
+                        <p class="text-muted">Datos listos para usar en Excel, CSV, Google Sheets y otros formatos populares.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Target Audience Section -->
+    <section class="section-padding bg-light">
+        <div class="container">
+            <h2 class="section-title">¿Quién necesita nuestros servicios?</h2>
+            <div class="row g-4">
+                <div class="col-lg-6 col-md-6">
+                    <div class="advantage-card">
+                        <div class="d-flex align-items-center mb-3">
+                            <div class="advantage-icon me-3" style="width: 50px; height: 50px; font-size: 1.2rem;">
+                                <i class="fas fa-building"></i>
+                            </div>
+                            <h4 class="mb-0">Para empresas</h4>
+                        </div>
+                        <p class="text-muted">Análisis de la competencia, monitoreo de precios, investigación de mercado y seguimiento de tendencias comerciales.</p>
+                    </div>
+                </div>
+                <div class="col-lg-6 col-md-6">
+                    <div class="advantage-card">
+                        <div class="d-flex align-items-center mb-3">
+                            <div class="advantage-icon me-3" style="width: 50px; height: 50px; font-size: 1.2rem;">
+                                <i class="fas fa-chart-bar"></i>
+                            </div>
+                            <h4 class="mb-0">Para marketers</h4>
+                        </div>
+                        <p class="text-muted">Análisis de tendencias, investigación de palabras clave, seguimiento de campañas de la competencia y estudios de mercado.</p>
+                    </div>
+                </div>
+                <div class="col-lg-6 col-md-6">
+                    <div class="advantage-card">
+                        <div class="d-flex align-items-center mb-3">
+                            <div class="advantage-icon me-3" style="width: 50px; height: 50px; font-size: 1.2rem;">
+                                <i class="fas fa-code"></i>
+                            </div>
+                            <h4 class="mb-0">Para desarrolladores</h4>
+                        </div>
+                        <p class="text-muted">Inteligencia competitiva, recopilación de datos para aplicaciones, alimentación de bases de datos y automatización de procesos.</p>
+                    </div>
+                </div>
+                <div class="col-lg-6 col-md-6">
+                    <div class="advantage-card">
+                        <div class="d-flex align-items-center mb-3">
+                            <div class="advantage-icon me-3" style="width: 50px; height: 50px; font-size: 1.2rem;">
+                                <i class="fas fa-search"></i>
+                            </div>
+                            <h4 class="mb-0">Para juristas y analistas</h4>
+                        </div>
+                        <p class="text-muted">Búsqueda de información específica, recopilación de evidencias, análisis de datos públicos y investigación legal.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Price Monitoring Section -->
+    <section class="section-padding">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <h2 class="mb-4">Monitoreo de precios</h2>
+                    <p class="lead mb-4">Manténgase siempre un paso adelante de la competencia con nuestro sistema automatizado de monitoreo de precios.</p>
+                    <ul class="list-unstyled">
+                        <li class="mb-3"><i class="fas fa-check-circle text-success me-2"></i>Seguimiento automático de precios 24/7</li>
+                        <li class="mb-3"><i class="fas fa-check-circle text-success me-2"></i>Alertas instantáneas cuando cambian los precios</li>
+                        <li class="mb-3"><i class="fas fa-check-circle text-success me-2"></i>Análisis histórico de tendencias de precios</li>
+                        <li class="mb-3"><i class="fas fa-check-circle text-success me-2"></i>Comparación automática con múltiples competidores</li>
+                    </ul>
+                </div>
+                <div class="col-lg-6">
+                    <div class="infographic">
+                        <div class="text-center mb-4">
+                            <h5><i class="fas fa-sync-alt me-2"></i>Proceso de monitoreo automático</h5>
+                        </div>
+                        <div class="row text-center">
+                            <div class="col-4">
+                                <div class="mb-3">
+                                    <i class="fas fa-globe fa-2x text-primary"></i>
+                                </div>
+                                <small>Sitios web de competidores</small>
+                            </div>
+                            <div class="col-4">
+                                <div class="mb-3">
+                                    <i class="fas fa-arrow-right fa-2x text-secondary"></i>
+                                </div>
+                                <small>Extracción automática</small>
+                            </div>
+                            <div class="col-4">
+                                <div class="mb-3">
+                                    <i class="fas fa-file-excel fa-2x text-success"></i>
+                                </div>
+                                <small>Informe Excel</small>
+                            </div>
+                        </div>
+                        <div class="alert alert-info mt-4 mb-0">
+                            <i class="fas fa-lightbulb me-2"></i>
+                            <strong>Beneficio:</strong> Tome decisiones de precios informadas y mantenga su competitividad en el mercado.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Web Development Section -->
+    <section class="section-padding bg-light">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <div class="text-center p-5" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 20px; color: white;">
+                        <i class="fas fa-laptop-code fa-4x mb-4"></i>
+                        <h3 class="mb-3">Desarrollo de aplicaciones web</h3>
+                        <p class="mb-0">Soluciones tecnológicas personalizadas</p>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <h2 class="mb-4">Creamos herramientas online y automatizamos procesos</h2>
+                    <p class="lead mb-4">Además de la extracción de datos, desarrollamos aplicaciones web personalizadas que automatizan y optimizan los procesos de su negocio.</p>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><i class="fas fa-cog text-primary me-2"></i>Dashboards personalizados</li>
+                        <li class="mb-2"><i class="fas fa-cog text-primary me-2"></i>Sistemas de gestión internos</li>
+                        <li class="mb-2"><i class="fas fa-cog text-primary me-2"></i>APIs y integraciones</li>
+                        <li class="mb-2"><i class="fas fa-cog text-primary me-2"></i>Automatización de workflows</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="section-padding">
+        <div class="container">
+            <h2 class="section-title">Lo que dicen nuestros clientes</h2>
+            <div class="row g-4">
+                <div class="col-lg-4">
+                    <div class="client-card">
+                        <div class="d-flex align-items-center mb-3">
+                            <div class="rounded-circle bg-primary d-flex align-items-center justify-content-center me-3" style="width: 50px; height: 50px; color: white;">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <div>
+                                <h6 class="mb-0">Director Comercial</h6>
+                                <small class="text-muted">Empresa de E-commerce</small>
+                            </div>
+                        </div>
+                        <p class="mb-3">"La precisión de los datos extraídos es excepcional. Nos ha permitido tomar decisiones más informadas sobre nuestros precios y estrategias comerciales."</p>
+                        <div class="text-warning">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="client-card">
+                        <div class="d-flex align-items-center mb-3">
+                            <div class="rounded-circle bg-success d-flex align-items-center justify-content-center me-3" style="width: 50px; height: 50px; color: white;">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <div>
+                                <h6 class="mb-0">Gerente de Marketing</h6>
+                                <small class="text-muted">Agencia Digital</small>
+                            </div>
+                        </div>
+                        <p class="mb-3">"La velocidad de implementación fue impresionante. En menos de 48 horas teníamos nuestro sistema de monitoreo funcionando perfectamente."</p>
+                        <div class="text-warning">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="client-card">
+                        <div class="d-flex align-items-center mb-3">
+                            <div class="rounded-circle bg-info d-flex align-items-center justify-content-center me-3" style="width: 50px; height: 50px; color: white;">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <div>
+                                <h6 class="mb-0">CEO</h6>
+                                <small class="text-muted">Startup Tecnológica</small>
+                            </div>
+                        </div>
+                        <p class="mb-3">"El soporte técnico es excepcional. Siempre disponibles para resolver dudas y optimizar nuestros procesos de extracción de datos."</p>
+                        <div class="text-warning">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section class="section-padding pricing-section">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-8 text-center">
+                    <h2 class="section-title">¿De qué depende el precio?</h2>
+                    <div class="advantage-card">
+                        <h4 class="mb-4">Factores que determinan el costo</h4>
+                        <p class="lead mb-4">El precio depende de la complejidad del sitio web, frecuencia de actualización y formato de entrega</p>
+                        <div class="row g-4">
+                            <div class="col-md-4">
+                                <div class="text-center">
+                                    <i class="fas fa-cogs fa-2x text-primary mb-3"></i>
+                                    <h6>Complejidad técnica</h6>
+                                    <p class="small text-muted">Estructura del sitio, protecciones anti-bot, JavaScript dinámico</p>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="text-center">
+                                    <i class="fas fa-clock fa-2x text-primary mb-3"></i>
+                                    <h6>Frecuencia</h6>
+                                    <p class="small text-muted">Tiempo real, diario, semanal o mensual</p>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="text-center">
+                                    <i class="fas fa-file-alt fa-2x text-primary mb-3"></i>
+                                    <h6>Formato de entrega</h6>
+                                    <p class="small text-muted">Excel, CSV, JSON, API o base de datos</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Form Section -->
+    <section class="section-padding form-section">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="form-container">
+                        <div class="text-center mb-4">
+                            <h2 class="text-white mb-3">Obtenga la evaluación de su proyecto en 30 minutos</h2>
+                            <p class="text-white-50">Complete el formulario y reciba una cotización personalizada</p>
+                        </div>
+                        <form>
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <input type="text" class="form-control" placeholder="Nombre *" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <input type="email" class="form-control" placeholder="Email / Teléfono *" required>
+                                </div>
+                                <div class="col-12">
+                                    <input type="url" class="form-control" placeholder="Sitio web para extraer datos *" required>
+                                </div>
+                                <div class="col-12">
+                                    <textarea class="form-control" rows="4" placeholder="Comentario: Describa qué datos necesita extraer y con qué frecuencia"></textarea>
+                                </div>
+                                <div class="col-12 text-center">
+                                    <button type="submit" class="cta-button btn">
+                                        <i class="fas fa-calculator me-2"></i>
+                                        Evaluar proyecto
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="section-padding">
+        <div class="container">
+            <h2 class="section-title">Preguntas frecuentes</h2>
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="accordion" id="faqAccordion">
+                        <div class="faq-item">
+                            <div class="accordion-header">
+                                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
+                                    <strong>¿Es legal extraer datos de sitios web?</strong>
+                                </button>
+                            </div>
+                            <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    Sí, la extracción de datos públicos es legal. Trabajamos únicamente con información públicamente disponible y respetamos los términos de servicio y robots.txt de cada sitio web. Siempre asesoramos sobre las mejores prácticas legales.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="faq-item">
+                            <div class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
+                                    <strong>¿Cuánto tiempo toma desarrollar un parser?</strong>
+                                </button>
+                            </div>
+                            <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    El tiempo de desarrollo varía según la complejidad: proyectos simples pueden estar listos en 1-2 días, mientras que sitios complejos con múltiples protecciones pueden tomar 1-2 semanas. Siempre proporcionamos un cronograma realista después de evaluar el proyecto.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="faq-item">
+                            <div class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">
+                                    <strong>¿En qué formatos pueden entregar los datos?</strong>
+                                </button>
+                            </div>
+                            <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    Ofrecemos múltiples formatos: Excel (.xlsx), CSV, JSON, XML, bases de datos SQL, Google Sheets, y APIs REST. También podemos integrar directamente con su sistema existente o CRM.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="faq-item">
+                            <div class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq4">
+                                    <strong>¿Qué garantías ofrecen?</strong>
+                                </button>
+                            </div>
+                            <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    Garantizamos la precisión de los datos extraídos, soporte técnico durante el primer mes, y actualizaciones gratuitas si el sitio web cambia su estructura en los primeros 30 días. También ofrecemos garantía de satisfacción total.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8">
+                    <h4 class="mb-4">Información de contacto</h4>
+                    <div class="row g-4">
+                        <div class="col-md-6">
+                            <div class="d-flex align-items-center mb-3">
+                                <i class="fab fa-telegram text-info me-3 fa-lg"></i>
+                                <div>
+                                    <strong>Telegram</strong><br>
+                                    <a href="https://t.me/sten30" class="text-light">@sten30</a>
+                                </div>
+                            </div>
+                            <div class="d-flex align-items-center mb-3">
+                                <i class="fas fa-phone text-success me-3 fa-lg"></i>
+                                <div>
+                                    <strong>Teléfono</strong><br>
+                                    <a href="tel:+79818525114" class="text-light">+7(981)852-5114</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="d-flex align-items-center mb-3">
+                                <i class="fas fa-envelope text-warning me-3 fa-lg"></i>
+                                <div>
+                                    <strong>Email</strong><br>
+                                    <a href="mailto:londi3131@gmail.com" class="text-light">londi3131@gmail.com</a>
+                                </div>
+                            </div>
+                            <div class="d-flex align-items-center mb-3">
+                                <i class="fab fa-linkedin text-primary me-3 fa-lg"></i>
+                                <div>
+                                    <strong>LinkedIn</strong><br>
+                                    <a href="https://linkedin.com/in/anatoliy-barsukov-52194bb4" class="text-light">Perfil profesional</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-4">
+                        <div class="d-flex align-items-center">
+                            <i class="fas fa-briefcase text-secondary me-3 fa-lg"></i>
+                            <div>
+                                <strong>Portafolio Kwork</strong><br>
+                                <a href="https://kwork.ru/user/sten30" class="text-light">Ver trabajos realizados</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <h5 class="mb-4">Servicios principales</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><i class="fas fa-check me-2 text-success"></i>Extracción de datos web</li>
+                        <li class="mb-2"><i class="fas fa-check me-2 text-success"></i>Monitoreo de precios</li>
+                        <li class="mb-2"><i class="fas fa-check me-2 text-success"></i>Parsers personalizados</li>
+                        <li class="mb-2"><i class="fas fa-check me-2 text-success"></i>Aplicaciones web</li>
+                        <li class="mb-2"><i class="fas fa-check me-2 text-success"></i>Automatización de procesos</li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="my-4">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <p class="mb-0">&copy; 2024 Servicios de Extracción de Datos Web. Todos los derechos reservados.</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <small class="text-muted">Soluciones profesionales de parsing y automatización</small>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Smooth scrolling for CTA buttons
+        document.querySelectorAll('.cta-button').forEach(button => {
+            button.addEventListener('click', function(e) {
+                e.preventDefault();
+                document.querySelector('.form-section').scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Add animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.advantage-card, .client-card').forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(20px)';
+            card.style.transition = 'all 0.6s ease';
+            observer.observe(card);
+        });
+    </script>
+</body>
+</html>
